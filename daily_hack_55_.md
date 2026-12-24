@@ -1,10 +1,9 @@
 # Daily Hack #55: Decrypt the Ransom Note
 
+* **Platform:** HackerDNA
 * **Date:** August 10, 2026
 * **Category:** Digital Forensics & IR
-* **Difficulty:** 3 / 5 (`•••○○`)
-* **Estimated Time:** ~5 min
-* **Reward:** +5 XP
+* **Difficulty:** 3 / 5 
 
 ---
 
@@ -21,16 +20,16 @@ CgYMAzkxKywLLicdIDs2Jx06LTAddnA/
 
 ## Solution Steps
 
-To recover the flag, the encoding layers must be reversed in order: **Base64 decode first**, then **single-byte XOR**.
+To recover the flag, the encoding layers must be reversed in order: **Base64 decode first**, then **single-byte XOR**. (de-crypt)
 
 ### 1. Decode from Base64
-Applying the **`From Base64`** operation yields scrambled, mostly non-printable bytes:
-```text
-···91+,%.·· ;6'·:-0·vp?
-```
 
 ### 2. Identify the Single-Byte XOR Key
-Using a known-plaintext attack with the flag prefix `HDNA{`:
+Let's look at the first 4 Base64 characters (CgYM):   Base64 encodes 4 characters into 3 bytes (24 bits).
+Decoding CgYM gives these 3 bytes in hex, decimal, and binary:0x0A (decimal 10) = 000010100x06 (decimal 6) = 000001100x0C (decimal 12) = 000011003. 
+
+The mission briefing tells us the flag starts with HDNA{. Using the ASCII table, the first 3 letters (H, D, N) are:   'H' = 0x48 (decimal 72) = 01001000'D' = 0x44 (decimal 68) = 01000100'N' = 0x4E (decimal 78) = 01001110
+Now we XOR each decoded byte with the expected flag byte bit-by-bit:Byte 1 (0x0A ^ 'H'):
 * First 3 bytes of the Base64-decoded string (`CgYM`): `0x0A`, `0x06`, `0x0C`
 * First 3 bytes of `HDNA{` (`HDN`): `0x48`, `0x44`, `0x4E`
 * XORing each pair gives the same key byte:
@@ -42,16 +41,13 @@ The byte `0x42` (`66` in decimal) corresponds to the ASCII character **`B`**.
 
 ### 3. Apply XOR Key
 Since the HackerDNA recipe tool treats the XOR key field as an ASCII character string, adding the **`XOR`** operation with key **`B`** cleanly decodes the payload.
-
 ---
+### To Remember:
 
-## Recipe Used
-1. **From Base64**
-2. **XOR** — Key: `B`
+XOR is reversible: Ciphertext ^ Plaintext = Key. Knowing even a few bytes of the expected output (like HDNA{) unlocks the whole message.
 
----
+Watch input formats: Always check whether a tool reads keys as raw ASCII (B), hex (0x42), or decimal (66).
 
-## Flag
-```text
-HDNA{single_byte_xor_42}
+<img width="1042" height="695" alt="image" src="https://github.com/user-attachments/assets/7641b65b-20aa-43c7-8fea-7dd49cbaeaa9" />
+
 ```
