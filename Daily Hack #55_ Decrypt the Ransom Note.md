@@ -15,7 +15,7 @@
 ```text
 CgYMAzkxKywLLicdIDs2Jx06LTAddnA/
 ```
-
+The core concept of this challenge is layered obfuscation reversed with a known-plaintext attack.  
 ---
 
 ## Solution Steps
@@ -44,10 +44,14 @@ Since the HackerDNA recipe tool treats the XOR key field as an ASCII character s
 ---
 ### To Remember:
 
+<img width="1042" height="695" alt="image" src="https://github.com/user-attachments/assets/7641b65b-20aa-43c7-8fea-7dd49cbaeaa9" />
+
+Order matters (peeling layers): Encoding and scrambling wrap data like an onion, you gotta undo the outermost layer first. 
+Here, the data was XORed first and Base64-encoded second, so you have to Base64-decode first, then XOR second. 
+XOR is its own inverse: Applying the same XOR key twice returns the original data (Plaintext ^ Key = Ciphertext, and Ciphertext ^ Key = Plaintext). 
+Because of that symmetry, knowing any piece of the expected output lets you solve directly for the key: Ciphertext ^ Plaintext = Key.Bytes vs. representations: Computers store raw bytes, while humans and tools display them differently—0x42 (hex), 66 (decimal), and B (ASCII) are the exact same byte. 
+Knowing which format a tool expects saves you from getting stuck on a right answer typed the wrong way.   
+
 XOR is reversible: Ciphertext ^ Plaintext = Key. Knowing even a few bytes of the expected output (like HDNA{) unlocks the whole message.
 
 Watch input formats: Always check whether a tool reads keys as raw ASCII (B), hex (0x42), or decimal (66).
-
-<img width="1042" height="695" alt="image" src="https://github.com/user-attachments/assets/7641b65b-20aa-43c7-8fea-7dd49cbaeaa9" />
-
-```
