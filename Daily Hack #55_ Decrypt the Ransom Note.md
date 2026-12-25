@@ -26,7 +26,7 @@ To recover the flag, the encoding layers must be reversed in order: **Base64 dec
 
 ### 2. Identify the Single-Byte XOR Key
 Let's look at the first 4 Base64 characters (CgYM):   Base64 encodes 4 characters into 3 bytes (24 bits).
-Decoding CgYM gives these 3 bytes in hex, decimal, and binary:0x0A (decimal 10) = 000010100x06 (decimal 6) = 000001100x0C (decimal 12) = 000011003. 
+Decoding CgYM gives these 3 bytes in hex, decimal, and binary:0x0A (decimal 10) = 00001010x06 (decimal 6) = 000001100x0C (decimal 12) = 000011003. 
 
 The mission briefing tells us the flag starts with HDNA{. Using the ASCII table, the first 3 letters (H, D, N) are:   'H' = 0x48 (decimal 72) = 01001000'D' = 0x44 (decimal 68) = 01000100'N' = 0x4E (decimal 78) = 01001110
 Now we XOR each decoded byte with the expected flag byte bit-by-bit:Byte 1 (0x0A ^ 'H'):
@@ -44,7 +44,8 @@ Since the HackerDNA recipe tool treats the XOR key field as an ASCII character s
 ---
 ### To Remember:
 
-<img width="1042" height="695" alt="image" src="https://github.com/user-attachments/assets/7641b65b-20aa-43c7-8fea-7dd49cbaeaa9" />
+<img width="1312" height="767" alt="image" src="https://github.com/user-attachments/assets/2835a2a5-01b1-465d-9e24-8d5db8cbc6a1" />
+
 
 Order matters (peeling layers): Encoding and scrambling wrap data like an onion, you gotta undo the outermost layer first. 
 Here, the data was XORed first and Base64-encoded second, so you have to Base64-decode first, then XOR second. 
