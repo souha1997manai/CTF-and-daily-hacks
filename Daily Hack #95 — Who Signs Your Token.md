@@ -44,8 +44,6 @@
 }
 ```
 
----
-
 ## 🧠 Analysis: Three Hosts, Three Jobs
 
 | Hostname | Field | Location | Role |
@@ -61,11 +59,6 @@
 In a JSON Web Token (JWT), three different hostnames appear in this exercise:   auth.brightway.example (from the iss / issuer field in the payload) — identifies who claims to have issued the token.   api.caldera.example (from the aud / audience field in the payload) — identifies who the token is intended for.   jwks.brightway-cdn.example (from the jku field in the header) — stands for JWK Set URL.   According to the JWT specification (RFC 7515), jku is a standard header parameter that tells the verifier the URL where it can fetch the JSON Web Key Set (public keys) used to verify the token's signature. Because the briefing states that the library reads where to fetch the key directly from the token's header, the verifier will go to the host specified in jku.   
 ---
 
-## 🚩 Answer
-
-jwks.brightway-cdn.example
-
-
 ### 🧭 Step-by-Step Approach & Explanation
 
 1. **Read the prompt clue:** The briefing states that the verifier reads where to fetch the public key directly from a **header field** in the token—meaning we can focus on the JWT **Header** rather than the Payload.
@@ -80,7 +73,7 @@ jwks.brightway-cdn.example
 5. **Distinguish `kid` from `jku` in the header:**
    - `kid` (`prod-2026-08`) is just a key ID label—it names a key but gives no URL.
    - `jku` (**JWK Set URL**) is the exact RFC 7515 header parameter that points the verifier to the remote key set (`https://jwks.brightway-cdn.example/keys/prod.json`).
-6. **Extract the hostname:** Taking the host from the `jku` URL gives **`jwks.brightway-cdn.example`**.
+6. **Extract the hostname:** Taking the host from the `jku` URL gives **the right answer`**.
 
 ---
 
@@ -106,7 +99,7 @@ jwks.brightway-cdn.example
 - [RFC 7517 — JSON Web Key (JWK)](https://datatracker.ietf.org/doc/html/rfc7517)
 
 ---
-<img width="1024" height="744" alt="image" src="https://github.com/user-attachments/assets/da744fb5-59a4-41ff-823f-361b547cbb2e" />
+<img width="864" height="1152" alt="image" src="https://github.com/user-attachments/assets/21f4321b-3f0e-4394-b756-31ab725eadd6" />
 
 
 <div align="center">
