@@ -1,5 +1,6 @@
 **Daily Hack #50: Decode the Beacon Label / HackerDNA**
-Today's hack was easy , but contained valuable fundamental knowledge for more complex DFIR and PCAP analysis practices , that's why I took some notes .
+Today's hack was quite easy , but contained valuable knowledge for DFIR and PCAP analysis practices , that's why I took some notes .
+Spotting a suspicious DNS subdomain in a packet capture and decoding it from Base64 to reveal the exfiltration hostname
 
 * **Category:** Digital Forensics & Incident Response (DFIR)
 * **Difficulty:** easy
